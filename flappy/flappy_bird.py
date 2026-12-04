@@ -7,6 +7,11 @@ import os
 pygame.init()
 pygame.mixer.init()
 
+BASE = os.path.dirname(os.path.abspath(__file__))
+
+def asset(name):
+    return os.path.join(BASE, name)
+
 WIDTH = 400
 HEIGHT = 600
 
@@ -18,19 +23,19 @@ clock = pygame.time.Clock()
 font = pygame.font.SysFont("Arial",40)
 font_big = pygame.font.SysFont("Arial",55)
 
-PATH = r"C:\Users\ameen\flappy\\"
+
 
 # ---------- LOAD IMAGES ----------
-bg_day = pygame.image.load(r"C:\Users\ameen\flappy\background-day.png.png").convert()
-bg_night = pygame.image.load(r"C:\Users\ameen\flappy\background-night.png.png").convert()
+bg_day = pygame.image.load(asset("background-day.png.png")).convert()
+bg_night = pygame.image.load(asset("background-night.png.png")).convert()
 
-bird1 = pygame.image.load(r"C:\Users\ameen\flappy\bird1.png.png").convert_alpha()
-bird2 = pygame.image.load(r"C:\Users\ameen\flappy\bird2.png.png").convert_alpha()
+bird1 = pygame.image.load(asset("bird1.png.png")).convert_alpha()
+bird2 = pygame.image.load(asset("bird2.png.png")).convert_alpha()
 
-hit1 = pygame.image.load(r"C:\Users\ameen\flappy\hit1.png.png").convert_alpha()
-hit2 = pygame.image.load(r"C:\Users\ameen\flappy\hit2.png.png").convert_alpha()
+hit1 = pygame.image.load(asset("hit1.png.png")).convert_alpha()
+hit2 = pygame.image.load(asset("hit2.png.png")).convert_alpha()
 
-pipe_img = pygame.image.load(r"C:\Users\ameen\flappy\pipe-green.png.png").convert_alpha()
+pipe_img = pygame.image.load(asset("pipe-green.png.png")).convert_alpha()
 
 # ---------- SCALE ----------
 bg_day = pygame.transform.scale(bg_day,(WIDTH,HEIGHT))
@@ -44,9 +49,9 @@ hit2 = pygame.transform.scale(hit2,(34,24))
 pipe_img = pygame.transform.scale(pipe_img,(70,400))
 
 # ---------- SOUNDS ----------
-wing_sound = pygame.mixer.Sound(r"C:\Users\ameen\flappy\wing.wav")
-hit_sound = pygame.mixer.Sound(r"C:\Users\ameen\flappy\hit.wav")
-point_sound = pygame.mixer.Sound(r"C:\Users\ameen\flappy\point.wav")
+wing_sound = pygame.mixer.Sound(asset("wing.wav"))
+hit_sound = pygame.mixer.Sound(asset("hit.wav"))
+point_sound = pygame.mixer.Sound(asset("point.wav"))
 
 # ---------- BIRD ----------
 bird_x = 80
@@ -96,12 +101,12 @@ pygame.time.set_timer(pipe_timer,1500)
 bg_x = 0
 
 # ---------- LOAD HIGHSCORE ----------
-if os.path.exists("highscore.txt"):
-    with open("highscore.txt","r") as f:
+if os.path.exists(asset("highscore.txt")):
+    with open(asset("highscore.txt"),"r") as f:
         high_score = int(f.read())
 
 def save_score():
-    with open("highscore.txt","w") as f:
+    with open(asset("highscore.txt"),"w") as f:
         f.write(str(high_score))
 
 # ---------- MOVE PIPES ----------
